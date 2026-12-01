@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar sesión</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <div id="login">
+            <h1>Iniciar sesión</h1>
+
+            <input type="text" id="usuarioLogin" placeholder="Usuario">
+            <input type="password" id="claveLogin" placeholder="Contraseña">
+
+            <button onclick="iniciarSesion()">Ingresar</button>
+
+            <p>¿No tenés cuenta?</p>
+            <button onclick="mostrarRegistro()">Registrarse</button>
+
+            <p id="mensaje"></p>
+        </div>
+
+
+        <div id="registro" style="display: none;">
+            <h1>Registrarse</h1>
+
+            <input type="text" id="usuarioRegistro" placeholder="Crear usuario">
+            <input type="password" id="claveRegistro" placeholder="Crear contraseña">
+
+            <button onclick="registrarse()">Crear cuenta</button>
+
+            <p>¿Ya tenés cuenta?</p>
+            <button onclick="mostrarLogin()">Volver</button>
+
+            <p id="mensajeRegistro"></p>
+        </div>
+
+
+        <div id="principal" style="display: none;">
+            <h1>¡Bienvenido!</h1>
+
+            <p id="bienvenida"></p>
+
+            <button onclick="cerrarSesion()">Cerrar sesión</button>
+        </div>
+
+    </div>
+
+    <script src="/js/app.js"></script>
+
+</body>
+</html>
