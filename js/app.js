@@ -7,6 +7,8 @@ let pistas = 0;
 let confianza = 0;
 let nodoActual = "intro";
 
+let statsAnteriores = null;
+
 const nodos = {
   intro: {
     titulo: "Introducción",
@@ -269,11 +271,45 @@ function elegir(opcion) {
 }
 
 function actualizarStats() {
-  document.getElementById("vida").textContent = vida;
-  document.getElementById("cordura").textContent = cordura;
-  document.getElementById("energia").textContent = energia;
-  document.getElementById("pistas").textContent = pistas;
-  document.getElementById("confianza").textContent = confianza;
+
+  // Reunimos los valores actuales
+  const valoresActuales = {
+    vida: vida,
+    cordura: cordura,
+    energia: energia,
+    pistas: pistas,
+    confianza: confianza
+  };
+
+  // Recorremos todas las estadísticas
+  for (const nombre in valoresActuales) {
+
+    const elemento = document.getElementById(nombre);
+    const valorNuevo = valoresActuales[nombre];
+
+    // Actualizamos el número
+    elemento.textContent = valorNuevo;
+
+    // Eliminamos las flechas anteriores
+    elemento.classList.remove("subio", "bajo");
+
+    // Comparamos con los valores anteriores
+    if (statsAnteriores !== null) {
+
+      const valorAnterior = statsAnteriores[nombre];
+
+      if (valorNuevo > valorAnterior) {
+        elemento.classList.add("subio");
+      }
+
+      else if (valorNuevo < valorAnterior) {
+        elemento.classList.add("bajo");
+      }
+    }
+  }
+
+  // Guardamos los valores actuales para la próxima comparación
+  statsAnteriores = {...valoresActuales};
 }
 
 function mostrarFinalSegunVariables(contenedor) {
@@ -351,6 +387,8 @@ function cargarPartida() {
   confianza = partida.confianza;
   nodoActual = partida.nodoActual;
 
+  statsAnteriores = null;
+  
   return true;
 }
 
@@ -379,6 +417,8 @@ function nuevaPartida() {
   pistas = 0;
   confianza = 0;
   nodoActual = "intro";
+  
+  statsAnteriores = null;
 
   mostrarPantalla("gameScreen");
   mostrarNodo();
