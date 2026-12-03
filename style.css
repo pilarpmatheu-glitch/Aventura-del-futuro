@@ -1,46 +1,219 @@
-
-body {
-    background-color: #182238;
-    font-family: Arial;
-    color: white;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    margin: 0;
+* {
+  box-sizing: border-box;
 }
 
-.contenedor {
-    background-color: #263653;
-    padding: 30px;
-    border-radius: 15px;
-    text-align: center;
-    width: 300px;
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: #f2f2f2;
+  background: #080b12;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 20% 20%, #26344f 0, transparent 28%),
+    radial-gradient(circle at 80% 80%, #173d3a 0, transparent 30%),
+    linear-gradient(135deg, #070a10, #101827 55%, #071413);
+}
+
+.screen {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.panel, .game-card {
+  position: relative;        /* Necesario para contener la imagen de fondo */
+  width: min(100%, 440px);
+  min-height: 760px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(10, 15, 25, 0.94);
+  border: 1px solid #52627b;
+  border-radius: 18px;
+  box-shadow: 0 15px 50px rgba(0,0,0,.45);
+  overflow: hidden;          /* Recorta la imagen con los bordes redondeados */
+}
+
+.auth-panel, .menu-panel {
+  max-width: 440px;
+  padding: 35px;
+  text-align: center;
+  justify-content: center;
+}
+
+h1 {
+  letter-spacing: 4px;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  color: #7ee0d0;
+  font-size: 20px;
+  margin-top: 0;
+}
+
+.auth-box {
+  margin-top: 22px;
+  padding: 18px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.04);
 }
 
 input {
-    display: block;
-    width: 90%;
-    padding: 10px;
-    margin: 10px auto;
-    border: none;
-    border-radius: 5px;
+  display: block;
+  width: 100%;
+  margin: 9px 0;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #53637a;
+  background: #111925;
+  color: white;
 }
 
 button {
-    background-color: #6c8ed4;
-    color: white;
-    padding: 10px;
-    border: none;
-    border-radius: 5px;
-    margin: 5px;
-    cursor: pointer;
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 18px;
+  margin: 7px 4px;
+  cursor: pointer;
+  background: #3e9b8f;
+  color: white;
+  font-weight: bold;
 }
 
 button:hover {
-    background-color: #4d6fb5;
+  background: #55b8aa;
 }
 
-p {
-    margin-top: 15px;
+.message {
+  min-height: 24px;
+  color: #ffcf70;
+}
+
+.topbar {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding: 14px 20px;
+  background: rgba(5, 8, 14, .96);
+  border-bottom: 1px solid #334257;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.stats {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+
+.game-card {
+  margin-top: 85px;
+}
+
+/* AQUÍ ESTÁ EL CAMBIO PARA QUE LA IMAGEN CUBRA TODO EL RECTÁNGULO */
+.node-image {
+  position: absolute;
+  inset: 0;                  /* Ocupa el 100% de ancho y alto del rectángulo */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;         /* Ajusta la imagen sin deformarla */
+  z-index: 0;                /* La manda al fondo */
+  background: #101722;
+  
+}
+
+/* Degradado oscuro sobre la imagen para que el texto blanco se lea bien */
+.game-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    rgba(8, 11, 18, 0.35) 0%,
+    rgba(8, 11, 18, 0.78) 45%,
+    rgba(8, 11, 18, 0.96) 100%
+  );
+}
+
+.story {
+  position: relative;
+  z-index: 2;                /* Pone el texto y botones por encima de la imagen */
+  padding: 28px 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* Empuja la historia y botones hacia abajo */
+}
+
+.story h2 {
+  margin-top: 0;
+  color: #9be7dc;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+}
+
+.story p {
+  line-height: 1.65;
+  color: #e2e6ec;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+}
+
+.choices {
+  margin-top: 20px;
+  display: grid;
+  gap: 12px;
+}
+
+.choice {
+  width: 100%;
+  margin: 0;
+  text-align: left;
+  background: rgba(23, 35, 52, 0.88);
+  backdrop-filter: blur(4px); /* Efecto vidrio esmerilado en los botones */
+  border: 1px solid #465a74;
+}
+
+.choice:hover {
+  background: rgba(34, 54, 78, 0.95);
+}
+
+.game-footer {
+  position: relative;
+  z-index: 2;                /* También por encima de la imagen */
+  text-align: center;
+  padding: 18px;
+}
+
+@media (max-width: 750px) {
+  .topbar {
+    position: static;
+  }
+
+  .game-card {
+    margin-top: 20px;
+    min-height: 80vh;        /* En celulares ocupa casi toda la pantalla vertical */
+  }
+
+  .stats {
+    font-size: 12px;
+  }
 }
