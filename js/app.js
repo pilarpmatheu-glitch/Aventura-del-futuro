@@ -216,27 +216,38 @@ function limitar(numero, minimo, maximo) {
 
 function mostrarNodo() {
   const nodo = nodos[nodoActual];
+  console.log(nodo);
 
   document.getElementById("nodeLabel").textContent = " | " + nodoActual;
   document.getElementById("nodeTitle").textContent = nodo.titulo;
   document.getElementById("nodeText").textContent = nodo.texto;
 
   const imgElement = document.getElementById("nodeImage");
-  const videoElement = document.getElementById("nodeVideo");
+//   const videoElement = document.getElementById("nodeVideo");
+//   console.log(videoElement);
 
   if (nodo.video) {
-    videoElement.src = "assets/video/" + nodo.video;
-    videoElement.load();
-    videoElement.play().catch(e => console.log("Error al reproducir video:", e));
+    const cardElement= document.getElementById("gameCard");
+    const videoElement=`<video id="nodeVideo" class="node-image" autoplay loop muted playsinline src="./assets/videos/${nodo.video}"></video>`
+    cardElement.innerHTML +=videoElement; //agrega un nodo nuevo dentro del html en ves de borrar 
+    //   videoElement.classList.remove("hidden");
+    //   imgElement.classList.add("hidden");
+    // videoElement.src = "./assets/video/" + nodo.video;
+    // videoElement.load();
+    // videoElement.play();
+    //.catch(e => console.log("Error al reproducir video:", e));
     
-    videoElement.classList.remove("hidden");
-    imgElement.classList.add("hidden");
   } else {
+    const videoElement= document.getElementById("nodeVideo");
+    if (videoElement != null){
+            
+    }
+    console.log(videoElement);
     imgElement.src = "assets/img/" + nodo.imagen;
     
     imgElement.classList.remove("hidden");
-    videoElement.classList.add("hidden");
-    videoElement.pause();
+    // videoElement.classList.add("hidden");
+    // videoElement.pause();
   }
 
   actualizarStats();
