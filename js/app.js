@@ -1,3 +1,4 @@
+
 let usuarioActual = localStorage.getItem("sesionActual");
 
 let vida = 100;
@@ -89,7 +90,7 @@ const nodos = {
 
   n4a: {
     titulo: "Nodo 4A: Ascenso pesado",
-    imagen: "n4a.svg",
+    imagen: "nodo4A.png",
     texto: "La nave alcanza la órbita baja, pero el combustible restante es insuficiente para frenar en una estación cercana. Edith debe apuntar hacia un exoplaneta lejano.",
     opciones: [
       {texto:"A. Apagar sistemas no esenciales y entrar en hibernación.", siguiente:"n5a", cambios:{energia:20, vida:-5, cordura:-5}},
@@ -109,7 +110,7 @@ const nodos = {
 
   n4c: {
     titulo: "Nodo 4C: Salto a ciegas",
-    imagen: "n4c.svg",
+    imagen: "nodo4C.png",
     texto: "La nave ligera deja atrás la Tierra, pero los mapas estelares están incompletos y el destino es incierto.",
     opciones: [
       {texto:"A. Seguir una antigua señal de radio.", siguiente:"n5c", cambios:{pistas:2, cordura:-5}},
@@ -119,7 +120,7 @@ const nodos = {
 
   n4d: {
     titulo: "Nodo 4D: Trayectoria perfecta",
-    imagen: "n4d.svg",
+    imagen: "nodo4D.png",
     texto: "El encendido es una obra maestra. Los tanques principales se estabilizan con reservas óptimas.",
     opciones: [
       {texto:"A. Mantener una velocidad moderada para cuidar los motores.", siguiente:"n5d", cambios:{energia:15, vida:10, confianza:5}},
@@ -129,7 +130,7 @@ const nodos = {
 
   n5a: {
     titulo: "Nodo 5A: Silencio en la oscuridad",
-    imagen: "n5a.svg",
+    imagen: "nodo5a.png",
     texto: "A mitad de la ruta aparece un cinturón de asteroides que bloquea la ruta directa al planeta.",
     opciones: [
       {texto:"A. Pilotar manualmente entre los asteroides.", siguiente:"n6a", cambios:{vida:-10, cordura:-5, confianza:10}},
@@ -139,7 +140,7 @@ const nodos = {
 
   n5b: {
     titulo: "Nodo 5B: El impulso gravitacional",
-    imagen: "n5b.svg",
+    imagen: "nodo5b.png",
     texto: "La honda gravitacional funciona, pero el calor extremo sobrecarga el reactor cuando el nuevo mundo aparece en los visores.",
     opciones: [
       {texto:"A. Desviar energía de los escudos hacia la refrigeración.", siguiente:"n6b", cambios:{energia:-20, vida:-5, pistas:1}},
@@ -149,7 +150,7 @@ const nodos = {
 
   n5c: {
     titulo: "Nodo 5C: El misterio de la señal",
-    imagen: "n5c.svg",
+    imagen: "nodo5c.png",
     texto: "Aparece un planeta con océanos verdes y dos soles. Una tormenta magnética satura los tableros.",
     opciones: [
       {texto:"A. Usar instrumentos mecánicos y cálculo visual.", siguiente:"n6c", cambios:{pistas:1, confianza:15, cordura:5}},
@@ -220,41 +221,30 @@ function mostrarNodo() {
   const nodo = nodos[nodoActual];
   console.log(nodo);
 
-  document.getElementById("nodeLabel").textContent = " | " + nodoActual;
-  document.getElementById("nodeTitle").textContent = nodo.titulo;
-  document.getElementById("nodeText").textContent = nodo.texto;
+  document.getElementById("etiquetaNodo").textContent = " | " + nodoActual;
+  document.getElementById("tituloNodo").textContent = nodo.titulo;
+  document.getElementById("textoNodo").textContent = nodo.texto;
 
-  const imgElement = document.getElementById("nodeImage");
-//   const videoElement = document.getElementById("nodeVideo");
-//   console.log(videoElement);
+  const imgElement = document.getElementById("imagenNodo");
 
   if (nodo.video) {
-    const cardElement= document.getElementById("gameCard");
-    const videoElement=`<video id="nodeVideo" class="node-image" autoplay loop muted playsinline src="./assets/videos/${nodo.video}"></video>`
-    cardElement.innerHTML +=videoElement; //agrega un nodo nuevo dentro del html en ves de borrar 
-    //   videoElement.classList.remove("hidden");
-    //   imgElement.classList.add("hidden");
-    // videoElement.src = "./assets/video/" + nodo.video;
-    // videoElement.load();
-    // videoElement.play();
-    //.catch(e => console.log("Error al reproducir video:", e));
-    
+    const cardElement = document.getElementById("tarjetaJuego");
+    const videoElement = `<video id="videoNodo" class="node-image" autoplay loop muted playsinline src="./assets/videos/${nodo.video}"></video>`;
+    cardElement.innerHTML += videoElement;
   } else {
-    const videoElement= document.getElementById("nodeVideo");
-    if (videoElement != null){
-            
+    const videoElement = document.getElementById("videoNodo");
+
+    if (videoElement != null) {
+      videoElement.remove();
     }
-    console.log(videoElement);
+
     imgElement.src = "assets/img/" + nodo.imagen;
-    
     imgElement.classList.remove("hidden");
-    // videoElement.classList.add("hidden");
-    // videoElement.pause();
   }
 
   actualizarStats();
 
-  const choices = document.getElementById("choices");
+  const choices = document.getElementById("opcionesNodo");
   choices.innerHTML = "";
 
   if (nodo.final) {
@@ -283,7 +273,6 @@ function elegir(opcion) {
 
 function actualizarStats() {
 
-  // Reunimos los valores actuales
   const valoresActuales = {
     vida: vida,
     cordura: cordura,
@@ -292,19 +281,15 @@ function actualizarStats() {
     confianza: confianza
   };
 
-  // Recorremos todas las estadísticas
   for (const nombre in valoresActuales) {
 
     const elemento = document.getElementById(nombre);
     const valorNuevo = valoresActuales[nombre];
 
-    // Actualizamos el número
     elemento.textContent = valorNuevo;
 
-    // Eliminamos las flechas anteriores
     elemento.classList.remove("subio", "bajo");
 
-    // Comparamos con los valores anteriores
     if (statsAnteriores !== null) {
 
       const valorAnterior = statsAnteriores[nombre];
@@ -319,7 +304,6 @@ function actualizarStats() {
     }
   }
 
-  // Guardamos los valores actuales para la próxima comparación
   statsAnteriores = {...valoresActuales};
 }
 
@@ -399,7 +383,7 @@ function cargarPartida() {
   nodoActual = partida.nodoActual;
 
   statsAnteriores = null;
-  
+
   return true;
 }
 
@@ -407,6 +391,7 @@ function cargarPartida() {
 
 function reproducirAudioFondo() {
   const audioFondo = document.getElementById("audioFondo");
+
   if (audioFondo) {
     audioFondo.currentTime = 0;
     audioFondo.play().catch(e => console.log("Reproducción automática bloqueada por el navegador:", e));
@@ -415,6 +400,7 @@ function reproducirAudioFondo() {
 
 function detenerAudioFondo() {
   const audioFondo = document.getElementById("audioFondo");
+
   if (audioFondo) {
     audioFondo.pause();
     audioFondo.currentTime = 0;
@@ -428,25 +414,25 @@ function nuevaPartida() {
   pistas = 0;
   confianza = 0;
   nodoActual = "intro";
-  
+
   statsAnteriores = null;
 
-  mostrarPantalla("gameScreen");
+  mostrarPantalla("pantallaJuego");
   mostrarNodo();
   reproducirAudioFondo();
 }
 
 function continuarPartida() {
   if (cargarPartida()) {
-    mostrarPantalla("gameScreen");
+    mostrarPantalla("pantallaJuego");
     mostrarNodo();
     reproducirAudioFondo();
   }
 }
 
 function registrarse() {
-  const user = document.getElementById("registerUser").value.trim();
-  const pass = document.getElementById("registerPass").value;
+  const user = document.getElementById("usuarioRegistro").value.trim();
+  const pass = document.getElementById("contrasenaRegistro").value;
 
   if (user === "" || pass === "") {
     alert("Completá usuario y contraseña.");
@@ -466,8 +452,8 @@ function registrarse() {
 }
 
 function iniciarSesion() {
-  const user = document.getElementById("loginUser").value.trim();
-  const pass = document.getElementById("loginPass").value;
+  const user = document.getElementById("usuarioLogin").value.trim();
+  const pass = document.getElementById("contrasenaLogin").value;
   const usuarios = JSON.parse(localStorage.getItem("usuarios") || "{}");
 
   if (!usuarios[user] || usuarios[user] !== pass) {
@@ -483,20 +469,20 @@ function iniciarSesion() {
 function cerrarSesion() {
   localStorage.removeItem("sesionActual");
   usuarioActual = null;
-  mostrarPantalla("authScreen");
+  mostrarPantalla("pantallaAcceso");
 }
 
 function mostrarMenu() {
-  document.getElementById("welcomeText").textContent = "Bienvenida, " + usuarioActual + ".";
+  document.getElementById("mensajeBienvenida").textContent = "Bienvenida, " + usuarioActual + ".";
   const tienePartida = localStorage.getItem("partida_" + usuarioActual);
-  document.getElementById("continueButton").style.display = tienePartida ? "inline-block" : "none";
-  mostrarPantalla("menuScreen");
+  document.getElementById("botonContinuar").style.display = tienePartida ? "inline-block" : "none";
+  mostrarPantalla("menuPrincipal");
 }
 
 function mostrarPantalla(id) {
-  document.getElementById("authScreen").classList.add("hidden");
-  document.getElementById("menuScreen").classList.add("hidden");
-  document.getElementById("gameScreen").classList.add("hidden");
+  document.getElementById("pantallaAcceso").classList.add("hidden");
+  document.getElementById("menuPrincipal").classList.add("hidden");
+  document.getElementById("pantallaJuego").classList.add("hidden");
   document.getElementById(id).classList.remove("hidden");
 }
 
@@ -508,5 +494,5 @@ function volverMenu() {
 if (usuarioActual) {
   mostrarMenu();
 } else {
-  mostrarPantalla("authScreen");
+  mostrarPantalla("pantallaAcceso");
 }

@@ -1,8 +1,4 @@
 
-/* =========================================
-   1. ESTILOS GENERALES
-========================================= */
-
 * {
   box-sizing: border-box;
 }
@@ -37,11 +33,6 @@ body::before {
 .hidden {
   display: none !important;
 }
-
-
-/* =========================================
-   2. INICIO DE SESIÓN Y MENÚ
-========================================= */
 
 .panel {
   position: relative;
@@ -113,70 +104,46 @@ button:hover {
   color: #ffcf70;
 }
 
-
-/* =========================================
-   3. PANTALLA PRINCIPAL DEL JUEGO
-========================================= */
-
-#gameScreen {
+#pantallaJuego {
   position: relative;
-
   display: grid;
   grid-template-columns: 40% 60%;
   grid-template-rows: auto minmax(0, 1fr) auto;
-
   width: min(96vw, 1750px);
   height: 88vh;
   min-height: 650px;
   max-height: 950px;
-
   margin: auto;
   padding: 0;
-
   overflow: hidden;
-
   border: 1px solid #52627b;
   border-radius: 18px;
-
   background: #101b2a;
   box-shadow: 0 15px 50px rgba(0,0,0,.45);
-
   transform: translateY(12px);
 }
 
-
-/* =========================================
-   4. IMAGEN
-========================================= */
-
-#gameScreen .node-image {
+#pantallaJuego .node-image {
   position: absolute;
   top: 0;
   left: 0;
-
   width: 40%;
   height: 100%;
-
   object-fit: cover;
   object-position: center;
-
   z-index: 0;
   background: #101722;
 }
 
-#gameScreen .game-card::after {
+#pantallaJuego .game-card::after {
   content: "";
-
   position: absolute;
   top: 0;
   left: 0;
-
   width: 40%;
   height: 100%;
-
   z-index: 1;
   pointer-events: none;
-
   background: linear-gradient(
     to right,
     rgba(8, 11, 18, 0.05),
@@ -185,330 +152,244 @@ button:hover {
   );
 }
 
-
-/* =========================================
-   5. ENCABEZADO Y ESTADÍSTICAS
-========================================= */
-
-#gameScreen .topbar {
+#pantallaJuego .topbar {
   grid-column: 2;
   grid-row: 1;
-
   position: relative;
-
   width: 100%;
   padding: 22px 38px 18px;
-
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 17px;
-
   background: #101b2a;
   border: none;
   border-bottom: 1px solid #34475c;
-
   z-index: 3;
 }
 
-#gameScreen .topbar strong {
+#pantallaJuego .topbar strong {
   display: block;
-
   color: #9be7dc;
   font-size: 27px;
   letter-spacing: 1.5px;
 }
 
-#gameScreen #nodeLabel {
+#pantallaJuego #etiquetaNodo {
   display: block;
   margin-top: 6px;
-
   color: #91a2b7;
   font-size: 14px;
   letter-spacing: 1.5px;
 }
 
-#gameScreen .stats {
+#pantallaJuego .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-
   width: 100%;
   gap: 10px;
-
   font-size: 15px;
 }
 
-#gameScreen .stats span {
+#pantallaJuego .stats span {
   min-width: 0;
   min-height: 65px;
-
   padding: 12px 14px;
-
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-
   background: #192a3b;
   border: 1px solid #354b61;
   border-radius: 9px;
-
   color: #e2eaf2;
   font-size: 15px;
   font-weight: bold;
 }
 
-#gameScreen .stats b {
+#pantallaJuego .stats b {
   color: #9be7dc;
   font-size: 21px;
   white-space: nowrap;
 }
 
-/* Flechas de cambios */
-
-#gameScreen .stats b.subio::after {
+#pantallaJuego .stats b.subio::after {
   content: " ↑";
   color: #62d69b;
 }
 
-#gameScreen .stats b.bajo::after {
+#pantallaJuego .stats b.bajo::after {
   content: " ↓";
   color: #f07878;
 }
 
-
-/* =========================================
-   6. HISTORIA Y DECISIONES
-========================================= */
-
-#gameScreen .game-card {
+#pantallaJuego .game-card {
   grid-column: 2;
   grid-row: 2;
-
   position: static;
-
   width: 100%;
   min-height: 0;
   height: 100%;
-
   margin: 0;
   padding: 0;
-
   display: flex;
   flex-direction: column;
-
   background: #101b2a;
   border: none;
   border-radius: 0;
   box-shadow: none;
-
   overflow: hidden;
 }
 
-/* Panel narrativo */
-
-#gameScreen .story {
+#pantallaJuego .story {
   position: relative;
   z-index: 2;
-
   width: 100%;
   height: 100%;
   min-height: 0;
-
   padding: 30px 38px 35px;
-
   display: flex;
   flex-direction: column;
-
-  /* IMPORTANTE: evita cortar los títulos */
   justify-content: flex-start;
-
   background: transparent;
-
   overflow-y: auto;
   overflow-x: hidden;
 }
 
-/* Títulos de escenas */
-
-#gameScreen .story h2 {
+#pantallaJuego .story h2 {
   display: block;
-
   flex-shrink: 0;
   min-height: auto;
-
   margin: 0 0 22px;
   padding: 0;
-
   color: #9be7dc;
   font-size: 29px;
   line-height: 1.4;
-
   overflow: visible;
 }
 
-/* Narración */
-
-#gameScreen .story p {
+#pantallaJuego .story p {
   flex-shrink: 0;
-
   margin: 0 0 20px;
-
   color: #e2e6ec;
   font-size: 17px;
   line-height: 1.7;
 }
 
-/* Decisiones */
-
-#gameScreen .choices {
+#pantallaJuego .choices {
   display: grid;
   gap: 12px;
-
   flex-shrink: 0;
-
   margin-top: 15px;
 }
 
-#gameScreen .choice {
+#pantallaJuego .choice {
   width: 100%;
   margin: 0;
-
   padding: 16px 20px;
-
   text-align: left;
   line-height: 1.5;
   font-size: 16px;
-
   background: #24394f;
   border: 1px solid #465f78;
   border-radius: 10px;
-
   color: #f2f2f2;
 }
 
-#gameScreen .choice:hover {
+#pantallaJuego .choice:hover {
   background: #304d69;
   border-color: #7bd8e8;
 }
 
-
-/* =========================================
-   7. BOTONES INFERIORES
-========================================= */
-
-#gameScreen .game-footer {
+#pantallaJuego .game-footer {
   grid-column: 2;
   grid-row: 3;
-
   position: relative;
   z-index: 3;
-
   width: 100%;
   margin: 0;
   padding: 12px 38px 20px;
-
   display: flex;
   justify-content: flex-end;
   align-items: center;
-
   background: #101b2a;
   border: none;
   border-top: 1px solid #34475c;
 }
 
-#gameScreen .game-footer button {
+#pantallaJuego .game-footer button {
   margin: 0 0 0 10px;
-
   padding: 13px 22px;
-
   background: #243e52;
   border: 1px solid #52718a;
 }
 
-#gameScreen .game-footer button:hover {
+#pantallaJuego .game-footer button:hover {
   background: #3e9b8f;
   border-color: #7bd8e8;
 }
 
-
-/* =========================================
-   8. ADAPTACIÓN A CELULARES
-========================================= */
-
 @media (max-width: 760px) {
-
-  #gameScreen {
+  #pantallaJuego {
     display: flex;
     flex-direction: column;
-
     width: 100%;
     height: auto;
     min-height: 0;
     max-height: none;
-
     overflow: visible;
     border-radius: 12px;
-
     transform: none;
   }
 
-  #gameScreen .topbar {
+  #pantallaJuego .topbar {
     position: relative;
-
     width: 100%;
     padding: 18px;
-
     border-bottom: 1px solid #34475c;
   }
 
-  #gameScreen .topbar strong {
+  #pantallaJuego .topbar strong {
     font-size: 21px;
   }
 
-  #gameScreen .stats {
+  #pantallaJuego .stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
 
-  #gameScreen .stats span {
+  #pantallaJuego .stats span {
     min-height: 55px;
     padding: 9px;
     font-size: 13px;
   }
 
-  #gameScreen .stats b {
+  #pantallaJuego .stats b {
     font-size: 18px;
   }
 
-  #gameScreen .game-card {
+  #pantallaJuego .game-card {
     position: relative;
-
     display: flex;
     flex-direction: column;
-
     width: 100%;
     height: auto;
     min-height: 0;
-
     overflow: hidden;
   }
 
-  #gameScreen .node-image {
+  #pantallaJuego .node-image {
     position: relative;
-
     width: 100%;
     height: 280px;
     min-height: 220px;
   }
 
-  #gameScreen .game-card::after {
+  #pantallaJuego .game-card::after {
     top: 180px;
     left: 0;
-
     width: 100%;
     height: 100px;
-
     background: linear-gradient(
       to bottom,
       transparent,
@@ -516,26 +397,24 @@ button:hover {
     );
   }
 
-  #gameScreen .story {
+  #pantallaJuego .story {
     width: 100%;
     height: auto;
     min-height: 300px;
-
     padding: 25px 20px;
-
     justify-content: flex-start;
     overflow: visible;
   }
 
-  #gameScreen .story h2 {
+  #pantallaJuego .story h2 {
     font-size: 24px;
   }
 
-  #gameScreen .story p {
+  #pantallaJuego .story p {
     font-size: 15px;
   }
 
-  #gameScreen .game-footer {
+  #pantallaJuego .game-footer {
     padding: 15px;
     justify-content: center;
   }

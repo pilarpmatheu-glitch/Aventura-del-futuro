@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,11 +8,13 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
   <!-- Audio de fondo del juego -->
   <audio id="audioFondo" src="assets/sounds/musica.mpeg" loop></audio>
 
   <div id="app">
-    <section id="authScreen" class="screen">
+
+    <section id="pantallaAcceso" class="screen">
       <div class="panel auth-panel">
         <h1>Aventura del Futuro</h1>
         <p class="subtitle">Camina hacia el futuro</p>
@@ -19,15 +22,15 @@
 
         <div class="auth-box">
           <h2>Registrarse</h2>
-          <input id="registerUser" type="text" placeholder="Usuario">
-          <input id="registerPass" type="password" placeholder="Contraseña">
+          <input id="usuarioRegistro" type="text" placeholder="Usuario">
+          <input id="contrasenaRegistro" type="password" placeholder="Contraseña">
           <button onclick="registrarse()">Registrarse</button>
         </div>
 
         <div class="auth-box">
           <h2>Iniciar sesión</h2>
-          <input id="loginUser" type="text" placeholder="Usuario">
-          <input id="loginPass" type="password" placeholder="Contraseña">
+          <input id="usuarioLogin" type="text" placeholder="Usuario">
+          <input id="contrasenaLogin" type="password" placeholder="Contraseña">
           <button onclick="iniciarSesion()">Iniciar sesión</button>
         </div>
 
@@ -35,22 +38,23 @@
       </div>
     </section>
 
-    <section id="menuScreen" class="screen hidden">
+    <section id="menuPrincipal" class="screen hidden">
       <div class="panel menu-panel">
         <h1>Aventura del Futuro</h1>
-        <p id="welcomeText"></p>
+        <p id="mensajeBienvenida"></p>
         <button onclick="nuevaPartida()">Nueva partida</button>
-        <button id="continueButton" onclick="continuarPartida()">Continuar partida</button>
+        <button id="botonContinuar" onclick="continuarPartida()">Continuar partida</button>
         <button onclick="cerrarSesion()">Cerrar sesión</button>
       </div>
     </section>
 
-    <section id="gameScreen" class="screen hidden">
+    <section id="pantallaJuego" class="screen hidden">
       <header class="topbar">
         <div>
           <strong>Aventura del Futuro</strong>
-          <span id="nodeLabel"></span>
+          <span id="etiquetaNodo"></span>
         </div>
+
         <div class="stats">
           <span>Vida: <b id="vida">100</b></span>
           <span>Cordura: <b id="cordura">100</b></span>
@@ -60,14 +64,16 @@
         </div>
       </header>
 
-      <main id="gameCard" class="game-card">
-        <img id="nodeImage" class="node-image" src="" alt="Imagen del nodo">
-        <!-- <video id="nodeVideo" class="node-image hidden" autoplay loop muted playsinline src=""></video> -->
+      <main id="tarjetaJuego" class="game-card">
+
+        <img id="imagenNodo" class="node-image" src="" alt="Imagen del nodo">
+
         <div class="story">
-          <h2 id="nodeTitle"></h2>
-          <p id="nodeText"></p>
-          <div id="choices" class="choices"></div>
+          <h2 id="tituloNodo"></h2>
+          <p id="textoNodo"></p>
+          <div id="opcionesNodo" class="choices"></div>
         </div>
+
       </main>
 
       <footer class="game-footer">
@@ -75,6 +81,7 @@
         <button onclick="volverMenu()">Menú</button>
       </footer>
     </section>
+
   </div>
 
   <script src="js/app.js"></script>
