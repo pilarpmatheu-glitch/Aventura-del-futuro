@@ -230,22 +230,22 @@ function mostrarNodo() {
   if (nodo.video) {
     const cardElement = document.getElementById("tarjetaJuego");
     const videoElement = `<video id="videoNodo" class="node-image" autoplay loop muted playsinline src="./assets/videos/${nodo.video}"></video>`;
-    cardElement.innerHTML += videoElement;
+    cardElement.innerHTML += videoElement; // Agregar el elemento de video al final del contenedor
   } else {
     const videoElement = document.getElementById("videoNodo");
 
     if (videoElement != null) {
-      videoElement.remove();
+      videoElement.remove();// Eliminar el elemento de video si no existe
     }
 
     imgElement.src = "assets/img/" + nodo.imagen;
     imgElement.classList.remove("hidden");
   }
 
-  actualizarStats();
+  actualizarStats();// Actualizar los stats antes de mostrar las opciones
 
   const choices = document.getElementById("opcionesNodo");
-  choices.innerHTML = "";
+  choices.innerHTML = ""; // Limpiar opciones anteriores
 
   if (nodo.final) {
     mostrarFinalSegunVariables(choices);
@@ -281,7 +281,7 @@ function actualizarStats() {
     confianza: confianza
   };
 
-  for (const nombre in valoresActuales) {
+  for (const nombre in valoresActuales) { // repetir sobre cada propiedad en valoresActuales
 
     const elemento = document.getElementById(nombre);
     const valorNuevo = valoresActuales[nombre];
@@ -359,8 +359,8 @@ function guardarPartida(mostrarAlerta = true) {
     return;
   }
 
-  localStorage.setItem("partida_" + usuarioActual, JSON.stringify(registrarDatos()));
-
+  localStorage.setItem("partida_" + usuarioActual, JSON.stringify(registrarDatos())); // Guardar los datos de la partida en localStorage con el nombre de usuario como clave
+ 
   if (mostrarAlerta) {
     alert("Partida guardada correctamente.");
   }
@@ -387,7 +387,6 @@ function cargarPartida() {
   return true;
 }
 
-// --- GESTIÓN DEL AUDIO DE FONDO ---
 
 function reproducirAudioFondo() {
   const audioFondo = document.getElementById("audioFondo");
