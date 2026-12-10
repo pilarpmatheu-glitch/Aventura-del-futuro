@@ -110,7 +110,7 @@ const nodos = {
 
   n4c: {
     titulo: "Nodo 4C: Salto a ciegas",
-    imagen: "nodo4C.png",
+    video: "planeta.mp4",
     texto: "La nave ligera deja atrás la Tierra, pero los mapas estelares están incompletos y el destino es incierto.",
     opciones: [
       {texto:"A. Seguir una antigua señal de radio.", siguiente:"n5c", cambios:{pistas:2, cordura:-5}},
